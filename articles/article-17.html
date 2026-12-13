@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YKYCPDL3YL"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-YKYCPDL3YL');
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude agent sdk</title>
+    <link rel="stylesheet" href="./../css/style.css">
+    <script src="./../js/behaviour.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <a href="../articles.html">← Back to Articles</a>
+        </div>
+    </header>
+
+    <article class="container article-content">
+        <h1>Claude agent sdk</h1>
+
+        <h2>Start an empty project and install dependencies</h2>
+
+<h3>in the terminal</h3>
+<code>uv init --bare</code><br>
+<code>uv python pin 3.13</code><br>
+<code>uv add python-dotenv requests claude-agent-sdk</code><br>
+<pre> 
+<h3>in the main python file</h3>
+<pre> 
+    <code>
+//main.py
+from dotenv import load_dotenv   
+import asyncio
+from claude_agent_sdk import query, ClaudeAgentOptions
+
+load_dotenv(override=True)  
+
+PROMPT = """
+make a vanilla html + js + css website ......
+
+TOOLS = ["Read", "Write", "Edit", "Bash", "Glob", "Grep","AskUserQuestion"]
+
+async def main():
+    options = ClaudeAgentOptions(
+        allowed_tools=TOOLS,
+    )
+    async for message in query(prompt=PROMPT, options=options):
+        print(message)
+
+asyncio.run(main())</code>
+
+</pre>
+<h3>in the terminal</h3>
+<code>uv run main.py</code>
+
+    
+    </article>
+</body>
+
+
+</html>

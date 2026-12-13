@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YKYCPDL3YL"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-YKYCPDL3YL');
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI engineering and sandboxed environments</title>
+    <link rel="stylesheet" href="./../css/style.css">
+    <script src="./../js/behaviour.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <a href="../articles.html">← Back to Articles</a>
+        </div>
+    </header>
+
+    <article class="container article-content">
+        <h1>AI engineering and sandboxed environments</h1>
+        <h2>Sandboxed Environments</h2>
+        <p>inside of Claude Cli, <code>/sandbox</code> enter</p>
+
+       
+        <h2>Github set up</h2>
+        <ol>
+            <li>
+                <h3> in the browser</h3>
+                <ul>
+                    <li> <code> https://claude.ai/code</code></li>
+                    <li>connect to github</li>
+                    <li>authorize access</li>
+                    <li>connect you repositories => select the repository, install and autorize</li>
+                </ul>
+            </li>
+            <li>
+                <h3> in the Claude CLI command line interface</h3>
+                <ul>
+                    <li> <code>claude code install --github-app </code></li>
+                    
+                    
+                </ul>
+            </li>
+            <li>
+                <h3>in the terminal</h3>
+                <li> https://cli.github.com/</li>
+                        <li> <code> brew install gh</code></li>
+                        <li> <code> gh auth login</code></li>
+            </li>
+
+            <li>
+                <h3> in the Claude CLI command line interface</h3>
+                <ul>
+                    <li> press enter</li>
+                    <li> select github workflows to install</li>
+                    <li> press enter</li>
+                    <li> select long lived token</li>
+                    <li> press enter</li>
+                              
+                </ul>
+            </li>
+            <li>
+                <h3> in the browser</h3>
+                <ul>
+                    <li> authorize</li>
+                    
+                </ul>
+            </li>
+            <li>
+                <h3> in the browser in Github</h3>
+                <ul>
+                    <li> open a pull request</li>
+                    <li> merge pull request</li>
+                    
+                </ul>
+            </li>
+        </ol>
+
+        <h2>using Claude CLI remotely</h2>
+
+
+
+
+        <p> 
+            <ol>
+                <li> from claude cli using & <code>& what's 2 + 2 ?</code></li>
+                <li> from terminal using --remote <code> --remote what's 2 + 2 ?</code></li>
+                <li>from the browser claude.ai/code pick a repo and give a command - once finished go to github and check the pull request, merge it and check the result in your repo</li>
+                    <ul>
+                    <li> open a pull request</li>
+                    <li> merge pull request</li>
+                    
+                </ul>
+                </li>
+                <li>from the Claude mobile app:  pick a repo and give a command - once finished go to github and check the pull request, merge it and check the result in your repo</li>
+                    <ul>
+                    <li> open a pull request</li>
+                    <li> merge pull request</li>
+                    
+                </ul>
+                </li>
+                <li>from github, from issues , new issue, create a PR
+                    <ul>
+                    <li> open a pull request</li>
+                    <li> merge pull request</li>
+                    
+                </ul>
+                </li>
+            
+            </ol>
+        </p>
+        <h2> 3rd party sandboxes</h2>
+        <h3>sprites.dev</h3>
+        <ol>
+            <li>create an account/ sign in sprites.dev</li>
+      
+            <li>install the sprites cli in your terminal<code>curl https://sprites.dev/install.sh | bash</code></li>
+            <li> login <code>sprite login</code></li>
+            <li>create</li>
+            <li>clone a git repo <code>git clone...</code></li>
+            <li>run claude <code>claude</code></li>
+            <li>login to claude => it will open a browser window on your computer</li>
+            <li>press enter to continue on the claude cli</li>
+            <li>run a command with a task to execute</li>
+            <li>ask claude to push the changes to the repository and it will prompt you to login to github via the browser</li>
+            <li>press enter to confirm login</li>
+            <li>go to git hub and merge the pull request</li>
+            
+        </ol>
+
+
+         <h2> Gastown</h2>
+        <h3>set up and launch</h3>
+        <ol>
+            <li>https://github.com/steveyegge/gastown</li>
+            <li>brew install gastown</li>
+            <li>gt install ~/gt --git</li>
+            <li>cd gt</li>
+            <li>gt rig add rigname yourgithubrepo</li>
+            <li>gt crew add crewname --rig rigname</li>
+            <li> cd rigname/crew/crewname/</li>
+            <li>gt mayor attach</li>
+
+            </ol>
+
+            <h3>usage</h3>
+            <ol>
+                <li> build the entire project as specified on SPEC.md . file the issues, create a convoy, and sling the work to polecats</li>
+            </ol>
+
+            <h2>Codex sub agents</h2>
+            <h3> set up with sprite</h3>
+            <ol>
+                <li><code>sprite list</code>  shows all the available remote sandboxed sprites</li>
+                <li><code>sprite -s sprite name console</code></li>
+                <li> <code>cd sprite name</code></li>
+                <li><code>codex --yolo</code> launches codex in yolo mode</li>
+                <li><code>/subagents</code> </li>
+                <li> give your instructions</li>
+            </ol>
+            <h3>check the results with proxy</h3>
+            <ol>
+                <li> <code> sprite -s sprite name proxy 8003</code></li>
+                <li> open a browser and go to <code>http://localhost:8003</code></li>
+            </ol>
+    
+    </article>
+</body>
+
+
+</html>

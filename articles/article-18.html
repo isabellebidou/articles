@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YKYCPDL3YL"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-YKYCPDL3YL');
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agents harnessing and Harness engineering</title>
+    <link rel="stylesheet" href="./../css/style.css">
+    <script src="./../js/behaviour.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <a href="../articles.html">← Back to Articles</a>
+        </div>
+    </header>
+
+    <article class="container article-content">
+        <h1>Agents harnessing and Harness engineering</h1>
+        <h2>progressive disclosure vs imports</h2>
+    
+
+        <p> Nowadays all agents use AGENTS.md and claude code will use it if no CLAUDE.md exists as far as the project repo is concerned. There is also another level if you want to specify information at a higher level in your home directory. for Claude code it would be in ~/.claude/CLAUDE.md  for codex in   ~/.codex/AGENTS.md  ~/.copilot/copilot-instructions.md  ~/.config/opencode/AGENTS.md ~/.pi/agent/AGENTS.md</p>
+
+        <pre>
+
+            1) progressive disclosure: // only loaded to context when needed
+                                    // the agent decides when to load it into context
+            ## Where to find things
+            - `docs/intent.md`: what we're building
+            - `docs/TECH_STACK.md`: the stack
+            - `docs/BRAND.md`: the look, for UI work
+            - `docs/STATUS.md`: what's done so far
+
+            Update docs/STATUS.md when you finish a piece of work.
+
+
+           2) importing // always loads into context 
+
+           @docs/intent.md
+
+
+
+        </pre>
+
+        <h2> 4 different cascades of settings scopes</h2>
+
+        <table>
+            <tr>
+                <th>name</th>
+                <th>scope</th>
+                <th>importance</th>
+            </tr>
+            <tr>
+                <td>managed-settings.json</td>
+                <td>company-wide | organization</td>
+                <td>Managed - 1 - highly important, applies to all employees - overrides all other settings.</td>
+            </tr>
+            <tr>
+                <td>.claude/settings.local.json</td>
+                <td>repo and user specific</td>
+                <td>Local -2- moderately important, as it contains user-specific configurations. not commited to git</td>
+            </tr>
+            <tr>
+                <td>.claude/settings.json</td>
+                <td>Project specific</td>
+                <td>Project - 3 - important, used by the team. commited to git</td>
+            </tr>
+            <tr>
+                <td>~/.claude/settings.json</td>
+                <td>just you - all repos</td>
+                <td>User - 4 - not commited to git</td>
+        </table>
+
+
+        <h2> permissions</h2>
+
+        <table>
+            <tr>
+                <th>
+                    mode 
+                </th>
+                <th>description 
+                </th>
+                <th>dangerousness</th> 
+            </tr>
+            <tr>
+                <td>Plan</td>
+                <td>Plan the work to be done</td>
+                <td>Medium (permission fatigue)</td>
+            </tr>
+            <tr>
+                <td>Auto (default)</td>
+                <td>asks another model for what to ask permission</td>
+                <td>Medium</td>
+            </tr>
+            <tr>
+                <td>Bypass (opt -in)</td>
+                <td> yolo  Claude code needs to be started  with a flag bypass command  `claude --dangerously skip-permissions`</td>
+                <td>High only ue in sandbox environments</td>
+            </tr>
+        </table>
+
+        <p> In settings.json you can specify commands that are alloed or denied</p>
+
+        <p> in claude code cli : </p>
+        <ul>
+            <li>/permissions</li>
+            <li> select the `allow` tab</li>
+            <li> add new rule - enter</li>
+            <li>Bash(npm test) - enter</li>
+            <li>select : Project settings  (everyone using this repo)</li>
+
+            <li> select the `ask` tab</li>
+            <li> add new rule - enter</li>
+            <li>Bash(git push *) - enter</li>
+            <li>select : Project settings  (everyone using this repo)</li>
+
+            <li> select the `deny` tab</li>
+            <li> add new rule - enter</li>
+            <li>Read(./.env) - enter</li>
+            <li>select : Project settings  (everyone using this repo)</li>
+
+        </ul>
+
+         <p>A settings.json file is created in the .claude directory of your project with the permissions. This json file will be checked into git and everyone using the repo will share the same settings</p>
+            </article>
+</body>
+
+
+</html>
