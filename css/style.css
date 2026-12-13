@@ -21,8 +21,8 @@ code {
 .article-image {
     display: block;
     margin: 5px auto;
-    max-width: 100px;
-    max-height: 70px;
+    max-width: 200px;
+    max-height: 140px;
     height: auto;
 }
 .illustration{

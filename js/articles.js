@@ -143,6 +143,35 @@ const articles = [
         img: "overheated_macbook.png",
         imgAlt: "overheated_macbook"
     }
+    ,
+    {
+        title: "AI Engineering and Sandboxed Environments",
+        description: "Enabling yolo mode safely with sandboxed environments",
+        date: "2026-11-28",
+        updatedate: null,
+        url: "articles/article-16.html",
+        img: "sandbox.png",
+        imgAlt: "claude code in a sandbox"
+    },
+
+    {
+        title: "Claude Agent Sdk",
+        description: "Programming with the Claude Agent Sdk",
+        date: "2026-13-9",
+        updatedate: null,
+        url: "articles/article-17.html",
+        img: "harness.png",
+        imgAlt: "claude codein a harness"
+    },
+    {
+        title: "Agents Harnessing and Harness engineering",
+        description: "Building the Scaffolding of AI agents",
+        date: "2026-13-9",
+        updatedate: null,
+        url: "articles/article-18.html",
+        img: "harness.png",
+        imgAlt: "claude code in a harness"
+    }
 ];
 
 //const articleList = document.getElementById("article-list");
