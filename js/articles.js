@@ -157,7 +157,7 @@ const articles = [
     {
         title: "Claude Agent Sdk",
         description: "Programming with the Claude Agent Sdk",
-        date: "2026-13-9",
+        date: "2026-12-13",
         updatedate: null,
         url: "articles/article-17.html",
         img: "harness.png",
@@ -166,9 +166,37 @@ const articles = [
     {
         title: "Agents Harnessing and Harness engineering",
         description: "Building the Scaffolding of AI agents",
-        date: "2026-13-9",
-        updatedate: null,
+        date: "2026-12-13",
+        updatedate: "2026-12-14",
         url: "articles/article-18.html",
+        img: "harness.png",
+        imgAlt: "claude code in a harness"
+    },
+    {
+        title: "Agents running in parallel",
+        description: "Enlisting multiple agents to run in parallel and communicate with each other",
+        date: "2026-12-14",
+        updatedate: "null",
+        url: "articles/article-19.html",
+        img: "harness.png",
+        imgAlt: "claude code in a harness"
+    }
+    ,
+    {
+        title: "AWS aidlc v2",
+        description: "AWS aidlc v2 and the new features it brings to the table",
+        date: "2026-12-28",
+        updatedate: "null",
+        url: "articles/article-20.html",
+        img: "harness.png",
+        imgAlt: "claude code in a harness"
+    },
+    {
+        title: "Workflow for big repos",
+        description: "How to prepare and start working with a big repo",
+        date: "2026-12-30",
+        updatedate: "null",
+        url: "articles/article-21.html",
         img: "harness.png",
         imgAlt: "claude code in a harness"
     }

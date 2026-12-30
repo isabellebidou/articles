@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YKYCPDL3YL"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-YKYCPDL3YL');
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workflow for big repos </title>
+    <link rel="stylesheet" href="./../css/style.css">
+    <script src="./../js/behaviour.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <a href="../articles.html">← Back to Articles</a>
+        </div>
+    </header>
+
+    <article class="container article-content">
+        <h1>Workflow for big repos </h1>
+        <p> This article describes a workflow for big repos with multiple agents. It is based on the AI SDLC workflow, which is a standard process that all agents should follow. For each new feature or bug fix, you can follow this workflow. The information comes from Ed Donner's amazing course  on Udemy <a href="https://www.udemy.com/course/ai-sdlc-the-ai-native-software-engineer-in-the-agentic-era/">AI SDLC Workflow </a></p>
+        
+        <h2> Prepare the data and setup your environment </h2>
+        <h3> Clone the repo and install dependencies</h3>
+        <p> <code>git clone</code></p>
+        <p> <code>npm install</code></p>
+        <p>Prepare the database</p>
+
+        <h3> Run the application </h3>
+
+        <h3>Write the documentation for the agents</h3>
+        <p> open Claude </p>
+        <code>claude --model sonnet --effort medium</code>
+        <p> using dynamic workflows (Claude code) or subagents (all models).</p>
+        <p>AGENTS.md will be used for the whole repo - It provides instructions for setting up, running, updating, and testing.  It will be used by all the agents. It will be updated as the repo evolves.</p>
+
+        <pre><code>AGENTS.md: how to set up, run, update and test, following README.md. Start the server as a background task and stop it by stopping that task. Our changes go in our own addons in addons/. List the mistakes an agent trained on older versions would make.
+- docs/spec.md: (modules, the ORM, views and inheritance, assets, security, tests and the web client), linking to the files in docs/specs/.
+- docs/specs/modules.md: one line for every module in addons/, made by a script that reads the manifests.
+- An area file in docs/specs/ for each of these: products, sales, invoicing, inventory, the web shop, and the web client with its theming.
+
+Every claim cites a file path. Write a script that checks every cited path exists, and run it.</code></pre>
+<h2>Apply the AI sdlc workflow</h2>
+<p> The below workflow corresponds to Anthropic's AI's SDLC workflow.  It is a standard process that all agents should follow. For each new feature or bug fix, you can follow this workflow.</p>
+        
+<h3>Plan</h3>
+<p>The plan stage is about producing a document called intent.md. This document provides a description of what the new feature or bug fix is about. It should be drafted with great care and detail.</p>
+        <pre>
+<code>intent.md with the text below. Then read it with spec.md and ask me about anything unclear, at most three questions. Update the intent with my answers.
+
+# Intent: feature-name
+
+## Problem
+
+## Proposed outcome
+
+## Constraints
+
+## Not in this change
+
+## Success criteria
+
+</code></pre>
+        <p>Answer its questions.
+
+            git add .
+            git commit -m "Plan: intent.md agreed"</p>
+
+        <h3>Design</h3>
+        <pre><code>Read the intent for this branch  and update spec.md and the area files in specs/ so they describe this repo with the change, as it will be once it's merged. Add an area file if the change needs one. Use the brand skill. List any concerns at the top of your reply.</code></pre>
+
+        <p>Answer each concern and ask your agent to update the spec.
+
+            git add .
+            git commit -m "Design: the spec"</p>
+        <h3>Build</h3>
+        <pre><code>Read the intent for this branch, in docs/changes/, with spec.md, and write plan.md beside the intent with four sections: Files that change, Order of work, Risks and Proof. Proof lists the tests and the screenshots. Don't write any code yet.
+
+</code></pre>
+        <p>git add .
+            git commit -m "Build: plan.md"
+
+            Start a fresh session (/clear in Claude Code), then:</p>
+        <pre><code> the plan.md for this branch, in docs/changes/, following its order of work. Write the tests in its Proof section and run them as you go. Leave the commits to me.</code></pre>
+
+        <p>git add .
+            git commit -m "Build: feature-name"</p>
+        <h3>Test</h3>
+        <pre><code>Run the  tests and fix failures until they pass. Then start the application, use Playwright to take a screenshot of each place the intent lists and show me.</code></pre>
+
+
+
+        <p>git add .
+            git commit -m "Test: tests and screenshots"</p>
+        <h3>Deploy</h3>
+        <p>Deploy the application to a server</p>
+    </article>
+</body>
+
+</html>

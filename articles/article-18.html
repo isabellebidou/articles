@@ -27,11 +27,51 @@
     </header>
 
     <article class="container article-content">
-        <h1>Agents harnessing and Harness engineering</h1>
-        <h2>progressive disclosure vs imports</h2>
-    
+        <h1>Agents Harnessing and Harness engineering</h1>
 
-        <p> Nowadays all agents use AGENTS.md and claude code will use it if no CLAUDE.md exists as far as the project repo is concerned. There is also another level if you want to specify information at a higher level in your home directory. for Claude code it would be in ~/.claude/CLAUDE.md  for codex in   ~/.codex/AGENTS.md  ~/.copilot/copilot-instructions.md  ~/.config/opencode/AGENTS.md ~/.pi/agent/AGENTS.md</p>
+        <h2>7 Elements of AI Harnessing</h2>
+        <table>
+            <tr>
+                <th>Element</th>
+                <th>Description</th>
+            </tr>
+            <tr>
+                <td>1.Context</td>
+                <td>Prompts, tools memory</td>
+            </tr>
+            <tr>
+                <td>2. Wolkflow</td>
+                <td>loops</td>
+            </tr>
+            <tr>
+                <td>3. State</td>
+                <td>carried between steps</td>
+            </tr>
+            <tr>
+                <td>4. Sub agents</td>
+                <td>delegation, teams</td>
+            </tr>
+            <tr>
+                <td>5. Permissions</td>
+                <td>sandboxes and approvals</td>
+            </tr>
+            <tr>
+                <td>6. Observability</td>
+                <td>traces and evaluations</td>
+            </tr>
+            <tr>
+                <td>7. Self improvement</td>
+                <td>Recursion</td>
+            </tr>
+
+        </table>
+        <h2>progressive disclosure vs imports</h2>
+
+
+        <p> Nowadays all agents use AGENTS.md and claude code will use it if no CLAUDE.md exists as far as the project
+            repo is concerned. There is also another level if you want to specify information at a higher level in your
+            home directory. for Claude code it would be in ~/.claude/CLAUDE.md for codex in ~/.codex/AGENTS.md
+            ~/.copilot/copilot-instructions.md ~/.config/opencode/AGENTS.md ~/.pi/agent/AGENTS.md</p>
 
         <pre>
 
@@ -70,7 +110,8 @@
             <tr>
                 <td>.claude/settings.local.json</td>
                 <td>repo and user specific</td>
-                <td>Local -2- moderately important, as it contains user-specific configurations. not commited to git</td>
+                <td>Local -2- moderately important, as it contains user-specific configurations. not commited to git
+                </td>
             </tr>
             <tr>
                 <td>.claude/settings.json</td>
@@ -89,11 +130,11 @@
         <table>
             <tr>
                 <th>
-                    mode 
+                    mode
                 </th>
-                <th>description 
+                <th>description
                 </th>
-                <th>dangerousness</th> 
+                <th>dangerousness</th>
             </tr>
             <tr>
                 <td>Plan</td>
@@ -107,12 +148,13 @@
             </tr>
             <tr>
                 <td>Bypass (opt -in)</td>
-                <td> yolo  Claude code needs to be started  with a flag bypass command  `claude --dangerously skip-permissions`</td>
+                <td> yolo Claude code needs to be started with a flag bypass command `claude --dangerously
+                    skip-permissions`</td>
                 <td>High only ue in sandbox environments</td>
             </tr>
         </table>
 
-        <p> In settings.json you can specify commands that are alloed or denied</p>
+        <p> In settings.json you can specify commands that are allowed or denied</p>
 
         <p> in claude code cli : </p>
         <ul>
@@ -120,22 +162,112 @@
             <li> select the `allow` tab</li>
             <li> add new rule - enter</li>
             <li>Bash(npm test) - enter</li>
-            <li>select : Project settings  (everyone using this repo)</li>
+            <li>select : Project settings (everyone using this repo)</li>
 
             <li> select the `ask` tab</li>
             <li> add new rule - enter</li>
             <li>Bash(git push *) - enter</li>
-            <li>select : Project settings  (everyone using this repo)</li>
+            <li>select : Project settings (everyone using this repo)</li>
 
             <li> select the `deny` tab</li>
             <li> add new rule - enter</li>
             <li>Read(./.env) - enter</li>
-            <li>select : Project settings  (everyone using this repo)</li>
+            <li>select : Project settings (everyone using this repo)</li>
 
         </ul>
 
-         <p>A settings.json file is created in the .claude directory of your project with the permissions. This json file will be checked into git and everyone using the repo will share the same settings</p>
-            </article>
+        <p>A settings.json file is created in the .claude directory of your project with the permissions. This json file
+            will be checked into git and everyone using the repo will share the same settings</p>
+
+        <p>Gitleaks enables you to make sure that you or your team don't accidentally commit sensitive information to
+            your git repository. It needs to be installed on your development machine.</p>
+        <h2>coding standards good practices</h2>
+        <p> Add a docs/STANDARDS.md file to your project. AGENTs.md should point to this file.</p>
+        <pre>//AGENTS.md
+            ## Where to find things
+
+- `docs/spec.md`: the whole product as it stands today. Read this first
+- `docs/TECH_STACK.md`: the stack
+- `docs/STANDARDS.md`: coding standards to follow
+- `docs/STATUS.md`: what's done so far</pre>
+        <p>docs/REVIEW.md to check changes against it</p>
+        <pre>//docs/REVIEW.md
+    ## Passes
+
+Make a separate pass over every change for each of these:
+
+- **Bugs:** the code does what it's meant to, including when something goes wrong.
+- **Security:** no secrets or personal data are exposed, and nobody can do what they shouldn't.
+- **Matches spec.md and plan.md:** the change does what those documents say, with nothing missing and nothing extra. `plan.md` is the one in `docs/changes/<branch name>/`.
+- **Described in spec.md:** flag any code that `docs/spec.md` doesn't describe.
+- **Standards:** the change follows `docs/STANDARDS.md`.</pre>
+        <h2>Enforced Standards</h2>
+        <pre><code>Add npm run check, which runs all of these and fails if any of them fails:
+- Prettier and ESLint for the frontend, using the recommended TypeScript, React Hooks and accessibility rules
+- ruff format and ruff check for the backend
+- A maximum cyclomatic complexity of 15 per function, using ESLint's complexity rule and ruff's C901 rule
+- tsc for the frontend and ty for the backend
+- gitleaks across the repo, allowing the git-ignored .env
+- npm test, with unit test coverage of at least 80%
+Add npm run check:quick, which runs the same checks without the end-to-end tests. Add npm run format to fix the formatting. Fix what the checks find, without weakening any rule. If a rule doesn't suit this project, ask me first. Add npm run check to AGENTS.md, run it and show me the output.</code></pre>
+
+        <h2>Hooks</h2>
+        <p>The tests can be run manually <code>npm run check</code>or through Git hooks. It is interesting to add hooks
+            that will trigger the test on pre-commit or as CI so that they are run remotley on github when code is
+            pushed. </p>
+        <pre><code>Add three hooks:
+- A lefthook pre-commit hook that formats the staged files, then runs lint, types and gitleaks. Skip the tests, so that it stays quick.
+- A hook for this coding agent that runs npm run check:quick when you finish a turn and sends any failure back to you to fix. It should block once and then let you stop, so it can't loop forever.
+- A hook for this coding agent that blocks any edit to .env.
+Test each one and tell me how you tested it. If this coding agent doesn't support one of these hooks, tell me.</code></pre>
+
+<h2>The steps for each new feature</h2>
+<p>Provided you already have :
+    1- a detailed specs.md file in docs that details with precision what the app does and what each vies is about. 
+    2- a npm run check script configured. 
+    When you start working on a new feature, Make a new branch for the feature.<code>git checkout -b new-feature-branch</code> and follow the steps below. Make sure you commit each one of them to the feature branch.</p>
+
+<ol>
+
+    <li><bold>Plan => intent.md </bold><pre><code>Create docs/changes/new-feature/intent.md with the text below. Then read it with docs/spec.md and ask me about anything unclear, at most three questions. Update the intent with my answers.
+
+# Intent: new-feature
+
+## Problem
+
+...
+
+## Proposed outcome
+
+...
+
+## Constraints
+
+...
+
+## Not in this change
+
+...
+
+## Success criteria
+
+...
+    <ul><li>Add a test for your feature in tests/features.test.js.<code>npm run add-test new-feature-branch</code>.</li>
+    <li>Make a new directory in docs/changes/ with the same name as the branch.</li>
+    <li>Copy docs/spec.md to docs/changes/new-feature/</li></ul></code></pre>
+    </li>
+    <li><bold>Design : spec.md</bold><code> Read docs/changes/new-feature/intent.md and update docs/spec.md so it describes the product with dark mode, as it will be once this change is merged. Use the brand skill. List any concerns at the top of your reply.</code></li>
+    <li><bold>Build: </bold><code>Read docs/changes/new-feature/intent.md and docs/spec.md and write docs/changes/new-feature/plan.md with four sections: Files that change, Order of work, Risks and Proof. Order the work in phases. Proof lists the unit and end-to-end tests. Don't write any code yet.</code></li>
+    <li><bold>Test: </bold><code>Run npm run check and fix failures until it passes. Then take the screenshots in the intent's success criteria with Playwright, and show me the output and the screenshots.</code></li>
+    <li><bold>Deploy: </bold><code>Review this branch against main with docs/REVIEW.md. Report only, skip style.</code></li>
+    <li><code>Follow docs/IMPROVE.md for this change. Leave the commits to me..</code></li>
+    <li>Push to the remote feature branch and open a pull request against main.</li>
+    <li>Once the PR is merged, merge this branch into main.Or pull from main. and delete the feature branch.</li>
+
+
+
+
+    </article>
 </body>
 
 

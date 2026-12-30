@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YKYCPDL3YL"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-YKYCPDL3YL');
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agents running in parallel</title>
+    <link rel="stylesheet" href="./../css/style.css">
+    <script src="./../js/behaviour.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <a href="../articles.html">← Back to Articles</a>
+        </div>
+    </header>
+
+    <article class="container article-content">
+        <h1>Agents running in parallel</h1>
+
+        <table>
+            <tr>
+                <th>Subagents</th>
+                <th>Dynamic Workflows</th>
+                <th>Agent teams</th>
+            </tr>
+
+            <tr><td>side task</td>
+            <tr><td>a script runs multiple agents in parallel</td></tr>
+            <tr><td>a session where a lead  agent coordinates around a shared task</td>
+            </tr>
+
+            <tr>
+                <td> in .claude/agents/ create a markdown file for each agent with a name, a description, and a list of tools.
+                    example prompt: <code>Create two project subagents for this coding agent:
+- reviewer: reviews the changes on a branch with docs/REVIEW.md and reports its findings by severity. It reads files and runs commands that only read, such as git diff, git log, git show and grep, and it never changes anything. It runs on Sonnet.
+- ui-check: checks the running app in the browser with the Playwright MCP server. It opens each page, takes a screenshot, checks it against the brand skill and docs/spec.md, and reports anything off-brand or broken. It saves its screenshots in .playwright-mcp/, which git ignores, and it doesn't change any code. It runs on Sonnet.
+Leave the commits to me.</code>
+                </td>
+                <td></td>
+                <td></td>
+            </tr>
+
+            <tr>
+                <td>+ save context | - tend to forget things</td>
+                <td></td>
+                <td></td>
+            </tr>
+        </table>
+
+    
+            </article>
+</body>
+
+
+</html>
